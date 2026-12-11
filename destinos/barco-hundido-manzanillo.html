@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: https://*.tile.openstreetmap.org; frame-src https://www.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.tile.openstreetmap.org; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Barco Hundido de Manzanillo · Ruta Caribe Sur</title>
@@ -19,8 +19,9 @@
   <meta name="theme-color" content="#0a4c50">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/fuentes.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css" integrity="sha384-GPAzSuZc0kFvdIev6wm9zg8gnafE8tLso7rsAYQfc9hAdWCpOcpcNI5W9lWkYcsd" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../assets/vendor/glightbox/glightbox.min.css">
+  <link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="../assets/css/estilos.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"TouristAttraction","name":"Barco Hundido de Manzanillo","description":"Naufragio icónico envuelto por arena dorada y mar azul.","url":"https://ruta-caribe-sur.vercel.app/destinos/barco-hundido-manzanillo","image":"https://ruta-caribe-sur.vercel.app/assets/img/d7/2-lg.webp","geo":{"@type":"GeoCoordinates","latitude":9.63208,"longitude":-82.66336},"address":{"@type":"PostalAddress","addressRegion":"Limón","addressCountry":"CR"},"openingHours":"Todos los días, sin horario específico","isAccessibleForFree":true}</script>
 </head>
@@ -88,9 +89,7 @@
       <section class="bloque" id="llegar">
         <h2>Cómo llegar</h2>
         <ol class="pasos"><li>San José → Siquirres.</li><li>Siquirres → Limón.</li><li>Limón → Puerto Viejo.</li><li>Puerto Viejo → Manzanillo.</li></ol>
-        <div class="mapa-embebido">
-          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d43055.261206718!2d-82.72265111378323!3d9.626980680969522!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8fa645b67e5872b5%3A0x211a3b50658d29dd!2sNaufragio%20del%20Yicel!5e1!3m2!1sen!2scr!4v1765339719035!5m2!1sen!2scr" title="Mapa de ubicación de Barco Hundido de Manzanillo" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
+        <div class="mapa-embebido" id="mapa-destino" role="region" aria-label="Mapa de ubicación de Barco Hundido de Manzanillo" data-lat="9.63208" data-lng="-82.66336" data-n="7" data-tema="historia" data-titulo="Barco Hundido de Manzanillo"></div>
       </section>
 
       <section class="bloque">
@@ -130,7 +129,7 @@
       <h2>También en Punta Uva, Manzanillo y Gandoca</h2>
     </div>
     <div class="tarjetas">
-      <article class="tarjeta" data-tema="naturaleza" data-zona="manzanillo" data-acceso="no">
+      <article class="tarjeta" data-tema="naturaleza" data-zona="manzanillo" data-acceso="no" data-texto="cueva de punta uva formación natural ligada a historia ancestral de la zona. cueva de punta uva (tumba de josé hansel).">
   <a href="../destinos/cueva-de-punta-uva">
     <div class="tarjeta__foto">
       <img src="../assets/img/d11/1-sm.webp" width="640" height="444" alt="Cueva de Punta Uva" loading="lazy">
@@ -147,7 +146,7 @@
     </div>
   </a>
 </article>
-      <article class="tarjeta" data-tema="cultura" data-zona="manzanillo" data-acceso="no">
+      <article class="tarjeta" data-tema="cultura" data-zona="manzanillo" data-acceso="no" data-texto="iglesia bautista de manzanillo patrimonio vivo para la identidad y cultura de la comunidad. iglesia bautista de manzanillo.">
   <a href="../destinos/iglesia-bautista-manzanillo">
     <div class="tarjeta__foto">
       <img src="../assets/img/d9/2-sm.webp" width="640" height="853" alt="Iglesia Bautista de Manzanillo" loading="lazy">
@@ -164,7 +163,7 @@
     </div>
   </a>
 </article>
-      <article class="tarjeta" data-tema="naturaleza" data-zona="manzanillo" data-acceso="sin-dato">
+      <article class="tarjeta" data-tema="naturaleza" data-zona="manzanillo" data-acceso="sin-dato" data-texto="mirador del refugio gandoca-manzanillo un mirador con vistas al caribe sur, rodeado de naturaleza y herencia cultural. mirador del refugio gandoca–manzanillo (refugio nacional de vida silvestre mixto jairo mora sandoval).">
   <a href="../destinos/mirador-gandoca-manzanillo">
     <div class="tarjeta__foto">
       <img src="../assets/img/d1/5-sm.webp" width="640" height="853" alt="Mirador del Refugio Gandoca-Manzanillo" loading="lazy">
@@ -223,8 +222,10 @@
     <div class="wrap">© 2026 Ruta Caribe Sur · Universidad de Costa Rica · Desarrollado por Jorge Zamora Lopez</div>
   </div>
 </footer>
-<script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js" integrity="sha384-/+Fc1LD6ksHYZ+2MChiSfjEXBcl4q2axUWhs6/CdnfqY5aLmrPwtysVzyeP0s60b" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="../assets/vendor/glightbox/glightbox.min.js"></script>
+<script src="../assets/vendor/leaflet/leaflet.js"></script>
 <script src="../assets/js/fotos.js"></script>
+<script src="../assets/js/mapa-destino.js"></script>
 <script src="../assets/js/sitio.js"></script>
 </body>
 </html>

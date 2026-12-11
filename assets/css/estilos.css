@@ -405,6 +405,18 @@ h3 { font-size: 1.3rem; }
   font-weight: 700;
 }
 
+.buscador {
+  min-height: 44px;
+  width: 240px;
+  max-width: 100%;
+  padding: 8px 14px;
+  border: 2px solid var(--linea);
+  border-radius: var(--radio-sm);
+  background: var(--blanco);
+  font: inherit;
+}
+.buscador:focus { border-color: var(--mar); }
+
 .casilla {
   display: inline-flex;
   align-items: center;
@@ -853,7 +865,7 @@ h3 { font-size: 1.3rem; }
   .collage span { left: 6px; bottom: 6px; max-width: calc(100% - 12px); padding: 3px 9px; border-radius: 10px; font-size: 0.75rem; line-height: 1.25; }
   .boton { width: 100%; }
   .filtros { align-items: stretch; flex-direction: column; }
-  .selector { width: 100%; }
+  .selector, .buscador { width: 100%; }
 
   .mosaico {
     grid-template-columns: repeat(2, 1fr);

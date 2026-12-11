@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: https://*.tile.openstreetmap.org; frame-src https://www.google.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://*.tile.openstreetmap.org; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Destinos · Ruta Caribe Sur</title>
@@ -19,7 +19,7 @@
   <meta name="theme-color" content="#0a4c50">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/fuentes.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
   <link rel="stylesheet" href="assets/css/estilos.css">
 </head>
 <body>
@@ -56,11 +56,12 @@
         <option value="puerto-viejo">Puerto Viejo y Cocles</option>
         <option value="manzanillo">Punta Uva, Manzanillo y Gandoca</option>
       </select>
+      <input class="buscador" type="search" id="buscar" placeholder="Buscar destino…" aria-label="Buscar destino por nombre o palabra clave" autocomplete="off">
       <label class="casilla"><input type="checkbox" id="filtro-acceso"> Accesible</label>
     </div>
     <p class="resultado" id="resultado" aria-live="polite">19 destinos</p>
     <div class="tarjetas">
-      <article class="tarjeta" data-tema="cultura" data-zona="cahuita" data-acceso="si">
+      <article class="tarjeta" data-tema="cultura" data-zona="cahuita" data-acceso="si" data-texto="muelle de cahuita punto principal para tours, snorkel y conexión comunitaria. muelle de cahuita (atracadero de cahuita / facilidades marinas – malecón de cahuita).">
   <a href="destinos/muelle-de-cahuita">
     <div class="tarjeta__foto">
       <img src="assets/img/d4/2-sm.webp" width="640" height="427" alt="Muelle de Cahuita" loading="lazy">
@@ -77,7 +78,7 @@
     </div>
   </a>
 </article>
-      <article class="tarjeta" data-tema="historia" data-zona="cahuita" data-acceso="sin-dato">
+      <article class="tarjeta" data-tema="historia" data-zona="cahuita" data-acceso="sin-dato" data-texto="baptism hole antiguo punto de entrada de mercancías y lugar de los primeros bautizos en el mar. baptism hole (baptist hall cahuita).">
   <a href="destinos/baptism-hole">
     <div class="tarjeta__foto">
       <img src="assets/img/d19/1-sm.webp" width="640" height="480" alt="Baptism Hole" loading="lazy">
@@ -94,7 +95,7 @@
     </div>
   </a>
 </article>
-      <article class="tarjeta" data-tema="historia" data-zona="cahuita" data-acceso="sin-dato">
+      <article class="tarjeta" data-tema="historia" data-zona="cahuita" data-acceso="sin-dato" data-texto="antiguo muelle de cahuita el antiguo muelle donde los pescadores guardaban sus botes, junto a la costa de la memoria. antiguo muelle de cahuita (old cahuita pier).">
   <a href="destinos/antiguo-muelle-de-cahuita">
     <div class="tarjeta__foto">
       <img src="assets/img/d15/1-sm.webp" width="640" height="480" alt="Antiguo muelle de Cahuita" loading="lazy">
@@ -111,7 +112,7 @@
     </div>
   </a>
 </article>
-      <article class="tarjeta" data-tema="historia" data-zona="cahuita" data-acceso="sin-dato">
+      <article class="tarjeta" data-tema="historia" data-zona="cahuita" data-acceso="sin-dato" data-texto="la puerta del retorno un monumento en memoria de las personas africanas esclavizadas que llegaron a estas costas. la puerta del retorno (puerta de la reunificación entre áfrica y el pueblo afrodescendiente).">
   <a href="destinos/puerta-del-retorno">
     <div class="tarjeta__foto">
       <img src="assets/img/d16/1-sm.webp" width="640" height="480" alt="La Puerta del Retorno" loading="lazy">
@@ -128,7 +129,7 @@
     </div>
   </a>
 </article>
-      <article class="tarjeta" data-tema="cultura" data-zona="cahuita" data-acceso="si">
+      <article class="tarjeta" data-tema="cultura" data-zona="cahuita" data-acceso="si" data-texto="casa de la cultura walter ferguson museo y espacio dedicado al calipso y patrimonio cultural. casa de la cultura y el calipso walter ferguson.">
   <a href="destinos/casa-cultura-walter-ferguson">
     <div class="tarjeta__foto">
       <img src="assets/img/d12/1-sm.webp" width="640" height="480" alt="Casa de la Cultura Walter Ferguson" loading="lazy">
@@ -145,7 +146,7 @@
     </div>
   </a>
 </article>
-      <article class="tarjeta" data-tema="cultura" data-zona="cahuita" data-acceso="sin-dato">
+      <article class="tarjeta" data-tema="cultura" data-zona="cahuita" data-acceso="sin-dato" data-texto="parque alfredo gonzález flores el corazón cívico de cahuita, escenario del calipso y de las fiestas comunitarias. parque alfredo gonzález flores (alfredo gonzález flores park).">
   <a href="destinos/parque-alfredo-gonzalez-flores">
     <div class="tarjeta__foto">
       <img src="assets/img/d14/1-sm.webp" width="640" height="480" alt="Parque Alfredo González Flores" loading="lazy">
@@ -162,7 +163,7 @@
     </div>
   </a>
 </article>
-      <article class="tarjeta" data-tema="cultura" data-zona="cahuita" data-acceso="sin-dato">
+      <article class="tarjeta" data-tema="cultura" data-zona="cahuita" data-acceso="sin-dato" data-texto="casa de don walter ferguson el hogar de la familia ferguson y raíz viva del calipso de cahuita. casa de don walter ferguson (mr. walter ferguson's home).">
   <a href="destinos/casa-de-don-walter-ferguson">
     <div class="tarjeta__foto">
       <img src="assets/img/d17/1-sm.webp" width="400" height="271" alt="Casa de don Walter Ferguson" loading="lazy">
@@ -179,7 +180,7 @@
     </div>
   </a>
 </article>
-      <article class="tarjeta" data-tema="naturaleza" data-zona="cahuita" data-acceso="si">
+      <article class="tarjeta" data-tema="naturaleza" data-zona="cahuita" data-acceso="si" data-texto="puerto vargas senderos elevados, bosque costero y naturaleza intacta. puerto vargas.">
   <a href="destinos/puerto-vargas">
     <div class="tarjeta__foto">
       <img src="assets/img/d6/1-sm.webp" width="640" height="360" alt="Puerto Vargas" loading="lazy">
@@ -196,7 +197,7 @@
     </div>
   </a>
 </article>
-      <article class="tarjeta" data-tema="naturaleza" data-zona="cahuita" data-acceso="si">
+      <article class="tarjeta" data-tema="naturaleza" data-zona="cahuita" data-acceso="si" data-texto="parque nacional cahuita biodiversidad, senderos y cultura en un mismo lugar. parque nacional cahuita.">
   <a href="destinos/parque-nacional-cahuita">
     <div class="tarjeta__foto">
       <img src="assets/img/d5/3-sm.webp" width="640" height="427" alt="Parque Nacional Cahuita" loading="lazy">
@@ -213,7 +214,7 @@
     </div>
   </a>
 </article>
-      <article class="tarjeta" data-tema="naturaleza" data-zona="cahuita" data-acceso="sin-dato">
+      <article class="tarjeta" data-tema="naturaleza" data-zona="cahuita" data-acceso="sin-dato" data-texto="playa blanca arena clara, aguas cristalinas y arrecifes de coral dentro del parque nacional cahuita. playa blanca (parque nacional cahuita).">
   <a href="destinos/playa-blanca">
     <div class="tarjeta__foto">
       <img src="assets/img/d18/1-sm.webp" width="640" height="344" alt="Playa Blanca" loading="lazy">
@@ -230,7 +231,7 @@
     </div>
   </a>
 </article>
-      <article class="tarjeta" data-tema="historia" data-zona="puerto-viejo" data-acceso="sin-dato">
+      <article class="tarjeta" data-tema="historia" data-zona="puerto-viejo" data-acceso="sin-dato" data-texto="lanchón de puerto viejo antiguo muelle flotante convertido en símbolo comunitario. lanchón de puerto viejo (&quot;yankee clipper&quot;).">
   <a href="destinos/lanchon-de-puerto-viejo">
     <div class="tarjeta__foto">
       <img src="assets/img/d13/2-sm.webp" width="640" height="426" alt="Lanchón de Puerto Viejo" loading="lazy">
@@ -247,7 +248,7 @@
     </div>
   </a>
 </article>
-      <article class="tarjeta" data-tema="cultura" data-zona="puerto-viejo" data-acceso="si">
+      <article class="tarjeta" data-tema="cultura" data-zona="puerto-viejo" data-acceso="si" data-texto="casa de la cultura marcus garvey centro histórico y cultural afrocaribeño de puerto viejo. casa de la cultura marcus garvey (liberty hall).">
   <a href="destinos/casa-cultura-marcus-garvey">
     <div class="tarjeta__foto">
       <img src="assets/img/d3/1-sm.webp" width="640" height="334" alt="Casa de la Cultura Marcus Garvey" loading="lazy">
@@ -264,7 +265,7 @@
     </div>
   </a>
 </article>
-      <article class="tarjeta" data-tema="historia" data-zona="puerto-viejo" data-acceso="no">
+      <article class="tarjeta" data-tema="historia" data-zona="puerto-viejo" data-acceso="no" data-texto="sendero de cocles histórico camino utilizado por los primeros pobladores. sendero de cocles (sendero cocles–puerto viejo).">
   <a href="destinos/sendero-de-cocles">
     <div class="tarjeta__foto">
       <img src="assets/img/d10/2-sm.webp" width="640" height="415" alt="Sendero de Cocles" loading="lazy">
@@ -281,7 +282,7 @@
     </div>
   </a>
 </article>
-      <article class="tarjeta" data-tema="naturaleza" data-zona="puerto-viejo" data-acceso="sin-dato">
+      <article class="tarjeta" data-tema="naturaleza" data-zona="puerto-viejo" data-acceso="sin-dato" data-texto="isla pirriplí icono costero rodeado de aguas claras y paisaje tropical. isla pirriplí.">
   <a href="destinos/isla-pirripli">
     <div class="tarjeta__foto">
       <img src="assets/img/d2/1-sm.webp" width="640" height="853" alt="Isla Pirriplí" loading="lazy">
@@ -298,7 +299,7 @@
     </div>
   </a>
 </article>
-      <article class="tarjeta" data-tema="naturaleza" data-zona="manzanillo" data-acceso="no">
+      <article class="tarjeta" data-tema="naturaleza" data-zona="manzanillo" data-acceso="no" data-texto="cueva de punta uva formación natural ligada a historia ancestral de la zona. cueva de punta uva (tumba de josé hansel).">
   <a href="destinos/cueva-de-punta-uva">
     <div class="tarjeta__foto">
       <img src="assets/img/d11/1-sm.webp" width="640" height="444" alt="Cueva de Punta Uva" loading="lazy">
@@ -315,7 +316,7 @@
     </div>
   </a>
 </article>
-      <article class="tarjeta" data-tema="historia" data-zona="manzanillo" data-acceso="no">
+      <article class="tarjeta" data-tema="historia" data-zona="manzanillo" data-acceso="no" data-texto="barco hundido de manzanillo naufragio icónico envuelto por arena dorada y mar azul. barco hundido de manzanillo (naufragio del yicel).">
   <a href="destinos/barco-hundido-manzanillo">
     <div class="tarjeta__foto">
       <img src="assets/img/d7/2-sm.webp" width="640" height="480" alt="Barco Hundido de Manzanillo" loading="lazy">
@@ -332,7 +333,7 @@
     </div>
   </a>
 </article>
-      <article class="tarjeta" data-tema="cultura" data-zona="manzanillo" data-acceso="no">
+      <article class="tarjeta" data-tema="cultura" data-zona="manzanillo" data-acceso="no" data-texto="iglesia bautista de manzanillo patrimonio vivo para la identidad y cultura de la comunidad. iglesia bautista de manzanillo.">
   <a href="destinos/iglesia-bautista-manzanillo">
     <div class="tarjeta__foto">
       <img src="assets/img/d9/2-sm.webp" width="640" height="853" alt="Iglesia Bautista de Manzanillo" loading="lazy">
@@ -349,7 +350,7 @@
     </div>
   </a>
 </article>
-      <article class="tarjeta" data-tema="naturaleza" data-zona="manzanillo" data-acceso="sin-dato">
+      <article class="tarjeta" data-tema="naturaleza" data-zona="manzanillo" data-acceso="sin-dato" data-texto="mirador del refugio gandoca-manzanillo un mirador con vistas al caribe sur, rodeado de naturaleza y herencia cultural. mirador del refugio gandoca–manzanillo (refugio nacional de vida silvestre mixto jairo mora sandoval).">
   <a href="destinos/mirador-gandoca-manzanillo">
     <div class="tarjeta__foto">
       <img src="assets/img/d1/5-sm.webp" width="640" height="853" alt="Mirador del Refugio Gandoca-Manzanillo" loading="lazy">
@@ -366,7 +367,7 @@
     </div>
   </a>
 </article>
-      <article class="tarjeta" data-tema="naturaleza" data-zona="manzanillo" data-acceso="no">
+      <article class="tarjeta" data-tema="naturaleza" data-zona="manzanillo" data-acceso="no" data-texto="laguna de gandoca ecosistema cultural y natural protegido del caribe sur. laguna de gandoca (estero de gandoca).">
   <a href="destinos/laguna-de-gandoca">
     <div class="tarjeta__foto">
       <img src="assets/img/d8/2-sm.webp" width="640" height="427" alt="Laguna de Gandoca" loading="lazy">

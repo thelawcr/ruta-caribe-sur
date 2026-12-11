@@ -103,28 +103,19 @@ function pie(base) {
 </footer>`;
 }
 
-// Seguridad: huellas (SRI) de las librerías externas y política CSP.
-const SRI = {
-  'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css': 'sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H',
-  'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js': 'sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH',
-  'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css': 'sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+',
-  'https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css': 'sha384-GPAzSuZc0kFvdIev6wm9zg8gnafE8tLso7rsAYQfc9hAdWCpOcpcNI5W9lWkYcsd',
-  'https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js': 'sha384-/+Fc1LD6ksHYZ+2MChiSfjEXBcl4q2axUWhs6/CdnfqY5aLmrPwtysVzyeP0s60b',
-};
+// Seguridad: todas las librerías están en assets/vendor (mismo origen), así que el CSP
+// no permite scripts, estilos ni fuentes externos. 'unsafe-inline' en estilos lo necesita GLightbox. Solo los mosaicos del mapa vienen de OpenStreetMap.
 const CSP = [
   "default-src 'self'",
-  "script-src 'self' https://unpkg.com https://cdn.jsdelivr.net",
-  "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com",
-  "font-src 'self' https://cdn.jsdelivr.net",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
   "img-src 'self' data: https://*.tile.openstreetmap.org",
-  "frame-src https://www.google.com",
   "connect-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
 ].join('; ');
-const conSRI = (html) => html.replace(/<(link rel="stylesheet"|script) (href|src)="(https:[^"]+)"/g,
-  (m, t, a, u) => (SRI[u] ? `<${t} ${a}="${u}" integrity="${SRI[u]}" crossorigin="anonymous" referrerpolicy="no-referrer"` : m));
 
 function pagina({ base = '', actual = '', titulo, descripcion, cabezaExtra = '', cuerpo, scripts = [], ruta = '', imagen = 'd5/3', jsonld = null }) {
   const url = absoluta(ruta);
@@ -138,7 +129,7 @@ function pagina({ base = '', actual = '', titulo, descripcion, cabezaExtra = '',
     `<meta name="twitter:card" content="${img ? 'summary_large_image' : 'summary'}">`,
   ].filter(Boolean).map((l) => `\n  ${l}`).join('');
   const datos = jsonld ? `\n  <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : '';
-  return conSRI(`<!DOCTYPE html>
+  return (`<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -153,7 +144,7 @@ function pagina({ base = '', actual = '', titulo, descripcion, cabezaExtra = '',
   <meta name="theme-color" content="#0a4c50">
   <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${base}assets/css/fuentes.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">${cabezaExtra}
+  <link rel="stylesheet" href="${base}assets/vendor/bootstrap-icons/bootstrap-icons.min.css">${cabezaExtra}
   <link rel="stylesheet" href="${base}assets/css/estilos.css">${datos}
 </head>
 <body>
@@ -172,7 +163,7 @@ const urlDestino = (d, base = '') => `${base}destinos/${d.slug}`;
 const etiquetaTema = (d) => `<span class="etiqueta etiqueta--${d.tema}">${TEMAS[d.tema].nombre}</span>`;
 
 function tarjeta(d, base, nivel = 'h3') {
-  return `<article class="tarjeta" data-tema="${d.tema}" data-zona="${d.zona}" data-acceso="${d.acceso}">
+  return `<article class="tarjeta" data-tema="${d.tema}" data-zona="${d.zona}" data-acceso="${d.acceso}" data-texto="${esc(`${d.titulo} ${d.resumen} ${d.nombre}`.toLowerCase())}">
   <a href="${urlDestino(d, base)}">
     <div class="tarjeta__foto">
       ${foto(d.portada, 'sm', d.titulo, base, 'loading="lazy"')}
@@ -316,6 +307,7 @@ function listado() {
         <option value="todas">Todas las zonas</option>
         ${ZONAS.map((z) => `<option value="${z.id}">${z.nombre}</option>`).join('\n        ')}
       </select>
+      <input class="buscador" type="search" id="buscar" placeholder="Buscar destino…" aria-label="Buscar destino por nombre o palabra clave" autocomplete="off">
       <label class="casilla"><input type="checkbox" id="filtro-acceso"> Accesible</label>
     </div>
     <p class="resultado" id="resultado" aria-live="polite">${destinos.length} destinos</p>
@@ -340,8 +332,10 @@ function listado() {
 
 // ---------- Página de cada destino ----------
 
-const GLIGHTBOX_CSS = '\n  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">';
-const GLIGHTBOX_JS = 'https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js';
+const glightboxCss = (base) => `\n  <link rel="stylesheet" href="${base}assets/vendor/glightbox/glightbox.min.css">`;
+const glightboxJs = (base) => `${base}assets/vendor/glightbox/glightbox.min.js`;
+const leafletCss = (base) => `\n  <link rel="stylesheet" href="${base}assets/vendor/leaflet/leaflet.css">`;
+const leafletJs = (base) => `${base}assets/vendor/leaflet/leaflet.js`;
 
 function paginaDestino(d) {
   const base = '../';
@@ -405,9 +399,7 @@ function paginaDestino(d) {
       <section class="bloque" id="llegar">
         <h2>Cómo llegar</h2>
         <ol class="pasos">${d.llegar.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
-        <div class="mapa-embebido">
-          <iframe src="${esc(d.mapa)}" title="Mapa de ubicación de ${esc(d.titulo)}" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
-        </div>
+        <div class="mapa-embebido" id="mapa-destino" role="region" aria-label="Mapa de ubicación de ${esc(d.titulo)}" data-lat="${d.lat}" data-lng="${d.lng}" data-n="${d.n}" data-tema="${d.tema}" data-titulo="${esc(d.titulo)}"></div>
       </section>
 
       <section class="bloque">
@@ -457,9 +449,9 @@ function paginaDestino(d) {
     actual: 'destinos',
     titulo: `${d.titulo} · Ruta Caribe Sur`,
     descripcion: `${d.resumen} Horario, cómo llegar y fotos de ${d.titulo}.`,
-    cabezaExtra: GLIGHTBOX_CSS,
+    cabezaExtra: glightboxCss(base) + leafletCss(base),
     cuerpo,
-    scripts: [GLIGHTBOX_JS, `${base}assets/js/fotos.js`],
+    scripts: [glightboxJs(base), leafletJs(base), `${base}assets/js/fotos.js`, `${base}assets/js/mapa-destino.js`],
     ruta: `destinos/${d.slug}`,
     imagen: d.portada,
     jsonld: {
@@ -508,9 +500,9 @@ function mapa() {
     actual: 'mapa',
     titulo: 'Mapa · Ruta Caribe Sur',
     descripcion: `Mapa interactivo con los ${destinos.length} destinos de la Ruta Caribe Sur.`,
-    cabezaExtra: '\n  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">',
+    cabezaExtra: leafletCss(''),
     cuerpo,
-    scripts: ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.js', 'assets/js/mapa.js'],
+    scripts: [leafletJs(''), 'assets/js/mapa.js'],
     ruta: 'mapa',
   });
 }
@@ -547,9 +539,9 @@ function galeria() {
     actual: 'galeria',
     titulo: 'Galería · Ruta Caribe Sur',
     descripcion: `Fotografías de los ${destinos.length} destinos de la Ruta Caribe Sur.`,
-    cabezaExtra: GLIGHTBOX_CSS,
+    cabezaExtra: glightboxCss(''),
     cuerpo,
-    scripts: [GLIGHTBOX_JS, 'assets/js/galeria.js'],
+    scripts: [glightboxJs(''), 'assets/js/galeria.js'],
     ruta: 'galeria',
   });
 }
