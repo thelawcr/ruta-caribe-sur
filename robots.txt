@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ruta-caribe-sur.vercel.app/sitemap.xml

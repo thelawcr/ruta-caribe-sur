@@ -24,6 +24,11 @@ const TEMAS = {
   historia: { nombre: 'Historia', texto: 'Naufragios y caminos antiguos', foto: 'd7/2' },
 };
 
+// Dirección pública del sitio (sin barra final). Se usa para canonical, og:image y sitemap.
+// Ejemplo: SITE_URL=https://mi-dominio.com node _build/build.mjs  (o escríbela aquí).
+const SITE_URL = (process.env.SITE_URL || 'https://ruta-caribe-sur.vercel.app').replace(/\/+$/, '');
+const absoluta = (rel) => (SITE_URL ? `${SITE_URL}/${rel}` : '');
+
 const zonaDe = (id) => ZONAS.find((z) => z.id === id);
 const porZona = (id) => destinos.filter((d) => d.zona === id).sort((a, b) => a.orden - b.orden);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -121,7 +126,18 @@ const CSP = [
 const conSRI = (html) => html.replace(/<(link rel="stylesheet"|script) (href|src)="(https:[^"]+)"/g,
   (m, t, a, u) => (SRI[u] ? `<${t} ${a}="${u}" integrity="${SRI[u]}" crossorigin="anonymous" referrerpolicy="no-referrer"` : m));
 
-function pagina({ base = '', actual = '', titulo, descripcion, cabezaExtra = '', cuerpo, scripts = [] }) {
+function pagina({ base = '', actual = '', titulo, descripcion, cabezaExtra = '', cuerpo, scripts = [], ruta = '', imagen = 'd5/3', jsonld = null }) {
+  const url = absoluta(ruta);
+  const img = absoluta(`assets/img/${imagen}-lg.webp`);
+  const social = [
+    url && `<link rel="canonical" href="${url}">`,
+    url && `<meta property="og:url" content="${url}">`,
+    img && `<meta property="og:image" content="${img}">`,
+    '<meta property="og:locale" content="es_CR">',
+    '<meta property="og:site_name" content="Ruta Caribe Sur">',
+    `<meta name="twitter:card" content="${img ? 'summary_large_image' : 'summary'}">`,
+  ].filter(Boolean).map((l) => `\n  ${l}`).join('');
+  const datos = jsonld ? `\n  <script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : '';
   return conSRI(`<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -133,12 +149,12 @@ function pagina({ base = '', actual = '', titulo, descripcion, cabezaExtra = '',
   <meta name="description" content="${esc(descripcion)}">
   <meta property="og:title" content="${esc(titulo)}">
   <meta property="og:description" content="${esc(descripcion)}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="website">${social}
   <meta name="theme-color" content="#0a4c50">
   <link rel="icon" href="${base}assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="${base}assets/css/fuentes.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">${cabezaExtra}
-  <link rel="stylesheet" href="${base}assets/css/estilos.css">
+  <link rel="stylesheet" href="${base}assets/css/estilos.css">${datos}
 </head>
 <body>
 ${encabezado(base, actual)}
@@ -277,6 +293,7 @@ function inicio() {
     titulo: 'Ruta Caribe Sur · Destinos del Caribe Sur de Costa Rica',
     descripcion: `Guía de ${destinos.length} destinos naturales, culturales e históricos del Caribe Sur de Costa Rica: Cahuita, Puerto Viejo, Manzanillo y Gandoca.`,
     cuerpo,
+    ruta: '',
   });
 }
 
@@ -286,7 +303,7 @@ function listado() {
   const orden = ZONAS.flatMap((z) => porZona(z.id));
   const cuerpo = `<div class="cabecera wrap">
   <h1>Destinos</h1>
-  <p>Trece lugares para conocer el Caribe Sur, ordenados de norte a sur. Filtra por lo que te interesa.</p>
+  <p>${destinos.length} lugares para conocer el Caribe Sur, ordenados de norte a sur. Filtra por lo que te interesa.</p>
 </div>
 <section class="seccion seccion--junta">
   <div class="wrap">
@@ -315,6 +332,7 @@ function listado() {
     actual: 'destinos',
     titulo: 'Destinos · Ruta Caribe Sur',
     descripcion: `Los ${destinos.length} destinos de la Ruta Caribe Sur, con filtros por tema, zona y accesibilidad.`,
+    ruta: 'destinos',
     cuerpo,
     scripts: ['assets/js/destinos.js'],
   });
@@ -358,7 +376,7 @@ function paginaDestino(d) {
 
   <div class="mosaico" data-fotos="${total}">
     ${d.fotos.map((c, i) => `<a class="foto" href="${base}assets/img/${c}-lg.webp" data-gallery="destino" data-title="${esc(d.titulo)}">${foto(c, i === 0 ? 'lg' : 'sm', `${d.titulo}, foto ${i + 1} de ${total}`, base, i === 0 ? 'fetchpriority="high"' : 'loading="lazy"')}</a>`).join('\n    ')}
-    <button class="mosaico__todas" type="button"><i class="bi bi-images" aria-hidden="true"></i>Ver ${total} fotos</button>
+    ${total > 1 ? `<button class="mosaico__todas" type="button"><i class="bi bi-images" aria-hidden="true"></i>Ver ${total} fotos</button>` : ''}
   </div>
 
   <div class="destino-fila">
@@ -442,6 +460,19 @@ function paginaDestino(d) {
     cabezaExtra: GLIGHTBOX_CSS,
     cuerpo,
     scripts: [GLIGHTBOX_JS, `${base}assets/js/fotos.js`],
+    ruta: `destinos/${d.slug}`,
+    imagen: d.portada,
+    jsonld: {
+      '@context': 'https://schema.org',
+      '@type': 'TouristAttraction',
+      name: d.titulo,
+      description: d.resumen,
+      ...(SITE_URL ? { url: absoluta(`destinos/${d.slug}`), image: absoluta(`assets/img/${d.portada}-lg.webp`) } : {}),
+      geo: { '@type': 'GeoCoordinates', latitude: d.lat, longitude: d.lng },
+      address: { '@type': 'PostalAddress', addressRegion: 'Limón', addressCountry: 'CR' },
+      openingHours: d.horarioCorto,
+      isAccessibleForFree: /gratis|libre/i.test(d.ingreso),
+    },
   });
 }
 
@@ -480,6 +511,7 @@ function mapa() {
     cabezaExtra: '\n  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">',
     cuerpo,
     scripts: ['https://unpkg.com/leaflet@1.9.4/dist/leaflet.js', 'assets/js/mapa.js'],
+    ruta: 'mapa',
   });
 }
 
@@ -518,6 +550,7 @@ function galeria() {
     cabezaExtra: GLIGHTBOX_CSS,
     cuerpo,
     scripts: [GLIGHTBOX_JS, 'assets/js/galeria.js'],
+    ruta: 'galeria',
   });
 }
 
@@ -601,23 +634,8 @@ function planifica() {
     titulo: 'Planifica tu visita · Ruta Caribe Sur',
     descripcion: `Cómo llegar al Caribe Sur, recomendaciones y comparación de horarios, ingreso y accesibilidad de los ${destinos.length} destinos.`,
     cuerpo,
+    ruta: 'planifica',
   });
-}
-
-// Mantiene funcionando los enlaces antiguos (destino1.html ... destino13.html).
-function redireccion(d) {
-  const url = urlDestino(d);
-  return `<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <title>${esc(d.titulo)} · Ruta Caribe Sur</title>
-  <meta http-equiv="refresh" content="0; url=${url}">
-  <link rel="canonical" href="${url}">
-</head>
-<body><p>Esta página se movió a <a href="${url}">${esc(d.titulo)}</a>.</p></body>
-</html>
-`;
 }
 
 const escribir = (rel, html) => fs.writeFileSync(path.join(root, rel), html);
@@ -630,6 +648,20 @@ escribir('planifica.html', planifica());
 fs.mkdirSync(path.join(root, 'destinos'), { recursive: true });
 for (const d of destinos) {
   escribir(`destinos/${d.slug}.html`, paginaDestino(d));
-  escribir(`destino${d.n}.html`, redireccion(d));
 }
-console.log(`Listo: 5 páginas, ${destinos.length} destinos y ${destinos.length} redirecciones.`);
+
+// Enlaces antiguos (destino1.html ...): redirecciones 301 en vercel.json.
+const rutaVercel = path.join(root, 'vercel.json');
+const vercel = JSON.parse(fs.readFileSync(rutaVercel, 'utf8'));
+vercel.redirects = destinos.flatMap((d) => ['', '.html'].map((ext) => ({
+  source: `/destino${d.n}${ext}`, destination: `/destinos/${d.slug}`, permanent: true,
+})));
+fs.writeFileSync(rutaVercel, JSON.stringify(vercel, null, 2) + '\n');
+
+// robots.txt y sitemap.xml
+const rutas = ['', 'destinos', 'mapa', 'galeria', 'planifica', ...destinos.map((d) => `destinos/${d.slug}`)];
+escribir('robots.txt', `User-agent: *\nAllow: /\n${SITE_URL ? `\nSitemap: ${SITE_URL}/sitemap.xml\n` : ''}`);
+if (SITE_URL) {
+  escribir('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rutas.map((r) => `  <url><loc>${absoluta(r) || SITE_URL + '/'}</loc></url>`).join('\n')}\n</urlset>\n`);
+}
+console.log(`Listo: 5 páginas, ${destinos.length} destinos${SITE_URL ? ', sitemap' : ' (sin SITE_URL: sin canonical ni sitemap)'}.`);

@@ -5,12 +5,228 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        }
       ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/destino1",
+      "destination": "/destinos/mirador-gandoca-manzanillo",
+      "permanent": true
+    },
+    {
+      "source": "/destino1.html",
+      "destination": "/destinos/mirador-gandoca-manzanillo",
+      "permanent": true
+    },
+    {
+      "source": "/destino2",
+      "destination": "/destinos/isla-pirripli",
+      "permanent": true
+    },
+    {
+      "source": "/destino2.html",
+      "destination": "/destinos/isla-pirripli",
+      "permanent": true
+    },
+    {
+      "source": "/destino3",
+      "destination": "/destinos/casa-cultura-marcus-garvey",
+      "permanent": true
+    },
+    {
+      "source": "/destino3.html",
+      "destination": "/destinos/casa-cultura-marcus-garvey",
+      "permanent": true
+    },
+    {
+      "source": "/destino4",
+      "destination": "/destinos/muelle-de-cahuita",
+      "permanent": true
+    },
+    {
+      "source": "/destino4.html",
+      "destination": "/destinos/muelle-de-cahuita",
+      "permanent": true
+    },
+    {
+      "source": "/destino5",
+      "destination": "/destinos/parque-nacional-cahuita",
+      "permanent": true
+    },
+    {
+      "source": "/destino5.html",
+      "destination": "/destinos/parque-nacional-cahuita",
+      "permanent": true
+    },
+    {
+      "source": "/destino6",
+      "destination": "/destinos/puerto-vargas",
+      "permanent": true
+    },
+    {
+      "source": "/destino6.html",
+      "destination": "/destinos/puerto-vargas",
+      "permanent": true
+    },
+    {
+      "source": "/destino7",
+      "destination": "/destinos/barco-hundido-manzanillo",
+      "permanent": true
+    },
+    {
+      "source": "/destino7.html",
+      "destination": "/destinos/barco-hundido-manzanillo",
+      "permanent": true
+    },
+    {
+      "source": "/destino8",
+      "destination": "/destinos/laguna-de-gandoca",
+      "permanent": true
+    },
+    {
+      "source": "/destino8.html",
+      "destination": "/destinos/laguna-de-gandoca",
+      "permanent": true
+    },
+    {
+      "source": "/destino9",
+      "destination": "/destinos/iglesia-bautista-manzanillo",
+      "permanent": true
+    },
+    {
+      "source": "/destino9.html",
+      "destination": "/destinos/iglesia-bautista-manzanillo",
+      "permanent": true
+    },
+    {
+      "source": "/destino10",
+      "destination": "/destinos/sendero-de-cocles",
+      "permanent": true
+    },
+    {
+      "source": "/destino10.html",
+      "destination": "/destinos/sendero-de-cocles",
+      "permanent": true
+    },
+    {
+      "source": "/destino11",
+      "destination": "/destinos/cueva-de-punta-uva",
+      "permanent": true
+    },
+    {
+      "source": "/destino11.html",
+      "destination": "/destinos/cueva-de-punta-uva",
+      "permanent": true
+    },
+    {
+      "source": "/destino12",
+      "destination": "/destinos/casa-cultura-walter-ferguson",
+      "permanent": true
+    },
+    {
+      "source": "/destino12.html",
+      "destination": "/destinos/casa-cultura-walter-ferguson",
+      "permanent": true
+    },
+    {
+      "source": "/destino13",
+      "destination": "/destinos/lanchon-de-puerto-viejo",
+      "permanent": true
+    },
+    {
+      "source": "/destino13.html",
+      "destination": "/destinos/lanchon-de-puerto-viejo",
+      "permanent": true
+    },
+    {
+      "source": "/destino14",
+      "destination": "/destinos/parque-alfredo-gonzalez-flores",
+      "permanent": true
+    },
+    {
+      "source": "/destino14.html",
+      "destination": "/destinos/parque-alfredo-gonzalez-flores",
+      "permanent": true
+    },
+    {
+      "source": "/destino15",
+      "destination": "/destinos/baptism-hole",
+      "permanent": true
+    },
+    {
+      "source": "/destino15.html",
+      "destination": "/destinos/baptism-hole",
+      "permanent": true
+    },
+    {
+      "source": "/destino16",
+      "destination": "/destinos/antiguo-muelle-de-cahuita",
+      "permanent": true
+    },
+    {
+      "source": "/destino16.html",
+      "destination": "/destinos/antiguo-muelle-de-cahuita",
+      "permanent": true
+    },
+    {
+      "source": "/destino17",
+      "destination": "/destinos/puerta-del-retorno",
+      "permanent": true
+    },
+    {
+      "source": "/destino17.html",
+      "destination": "/destinos/puerta-del-retorno",
+      "permanent": true
+    },
+    {
+      "source": "/destino18",
+      "destination": "/destinos/casa-de-don-walter-ferguson",
+      "permanent": true
+    },
+    {
+      "source": "/destino18.html",
+      "destination": "/destinos/casa-de-don-walter-ferguson",
+      "permanent": true
+    },
+    {
+      "source": "/destino19",
+      "destination": "/destinos/playa-blanca",
+      "permanent": true
+    },
+    {
+      "source": "/destino19.html",
+      "destination": "/destinos/playa-blanca",
+      "permanent": true
     }
   ]
 }

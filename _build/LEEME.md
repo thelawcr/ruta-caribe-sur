@@ -30,3 +30,13 @@ Ejecuta `node _build/serve.mjs` y abre http://localhost:8080
 
 Publica los `.html`, la carpeta `destinos` y la carpeta `assets`.
 No hace falta publicar `imgs`, `_build`, `.claude` ni `_respaldo-sitio-original`.
+
+## Dirección del sitio (SEO)
+
+Para que se generen `canonical`, `og:image` y `sitemap.xml`, usa la dirección por defecto de `build.mjs` (https://ruta-caribe-sur.vercel.app). Si cambia el dominio, edítala allí o indícala así:
+
+```
+SITE_URL=https://otro-dominio.com node _build/build.mjs
+```
+
+Los enlaces antiguos `destinoN.html` se redirigen desde `vercel.json`, que el build regenera.
