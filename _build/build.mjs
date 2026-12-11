@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 const dirBuild = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(dirBuild, '..');
 const destinos = JSON.parse(fs.readFileSync(path.join(dirBuild, 'destinos.json'), 'utf8'));
+const rutas = JSON.parse(fs.readFileSync(path.join(dirBuild, 'rutas.json'), 'utf8'));
 const medidas = JSON.parse(fs.readFileSync(path.join(dirBuild, 'imagenes.json'), 'utf8'));
 
 const ZONAS = [
@@ -595,7 +596,28 @@ function planifica() {
   </div>
 </section>
 
-<section class="seccion">
+<section class="seccion" id="ruta">
+  <div class="wrap">
+    <div class="seccion__cabeza">
+      <h2>Rutas sugeridas</h2>
+      <p>Cada día agrupa los destinos por zona para que pases más tiempo en el lugar y menos en el camino. Elige cuántos días tienes.</p>
+    </div>
+    <div class="filtros__grupo" role="group" aria-label="Días disponibles" id="dias">
+      ${rutas.map((r) => `<button class="chip" type="button" data-dias="${r.dia}" aria-pressed="${r.dia === rutas.length}">${r.dia} ${r.dia === 1 ? 'día' : 'días'}</button>`).join('\n      ')}
+    </div>
+    <div class="jornadas">
+      ${rutas.map((r) => `<article class="jornada" data-dia="${r.dia}">
+        <header><span class="jornada__num">Día ${r.dia}</span><h3>${esc(r.titulo)}</h3><p>${esc(r.resumen)}</p></header>
+        ${r.tramos.map((t) => `<div class="tramo-dia"><h4>${esc(t.momento)}</h4><ul>
+          ${t.paradas.map((p) => { const d = destinos.find((x) => x.n === p.n); return `<li><a href="${urlDestino(d)}"><span class="pin pin--${d.tema}">${d.n}</span><b>${esc(d.corto)}</b></a><span>${esc(p.nota)}</span></li>`; }).join('\n          ')}
+        </ul></div>`).join('\n        ')}
+      </article>`).join('\n      ')}
+    </div>
+    <p class="jornadas__aviso">Confirma horarios antes de salir: pueden cambiar. El orden es una propuesta, no una obligación.</p>
+  </div>
+</section>
+
+<section class="seccion seccion--arena">
   <div class="wrap">
     <div class="seccion__cabeza">
       <h2>Compara los destinos</h2>
@@ -612,7 +634,7 @@ function planifica() {
   </div>
 </section>
 
-<section class="seccion seccion--arena">
+<section class="seccion">
   <div class="wrap">
     <div class="seccion__cabeza">
       <h2>¿Tienes alguna pregunta?</h2>
@@ -624,8 +646,9 @@ function planifica() {
   return pagina({
     actual: 'planifica',
     titulo: 'Planifica tu visita · Ruta Caribe Sur',
-    descripcion: `Cómo llegar al Caribe Sur, recomendaciones y comparación de horarios, ingreso y accesibilidad de los ${destinos.length} destinos.`,
+    descripcion: `Cómo llegar al Caribe Sur, rutas de 1 a 3 días, recomendaciones y comparación de horarios, ingreso y accesibilidad de los ${destinos.length} destinos.`,
     cuerpo,
+    scripts: ['assets/js/ruta.js'],
     ruta: 'planifica',
   });
 }
@@ -651,9 +674,9 @@ vercel.redirects = destinos.flatMap((d) => ['', '.html'].map((ext) => ({
 fs.writeFileSync(rutaVercel, JSON.stringify(vercel, null, 2) + '\n');
 
 // robots.txt y sitemap.xml
-const rutas = ['', 'destinos', 'mapa', 'galeria', 'planifica', ...destinos.map((d) => `destinos/${d.slug}`)];
+const urls = ['', 'destinos', 'mapa', 'galeria', 'planifica', ...destinos.map((d) => `destinos/${d.slug}`)];
 escribir('robots.txt', `User-agent: *\nAllow: /\n${SITE_URL ? `\nSitemap: ${SITE_URL}/sitemap.xml\n` : ''}`);
 if (SITE_URL) {
-  escribir('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${rutas.map((r) => `  <url><loc>${absoluta(r) || SITE_URL + '/'}</loc></url>`).join('\n')}\n</urlset>\n`);
+  escribir('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((r) => `  <url><loc>${absoluta(r) || SITE_URL + '/'}</loc></url>`).join('\n')}\n</urlset>\n`);
 }
 console.log(`Listo: 5 páginas, ${destinos.length} destinos${SITE_URL ? ', sitemap' : ' (sin SITE_URL: sin canonical ni sitemap)'}.`);

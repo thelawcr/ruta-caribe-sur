@@ -1,0 +1,60 @@
+[
+  {
+    "dia": 1,
+    "titulo": "Cahuita: arrecife, bosque y pueblo",
+    "resumen": "Naturaleza por la mañana y un paseo a pie por el pueblo por la tarde.",
+    "tramos": [
+      { "momento": "Mañana", "paradas": [
+        { "n": 5, "nota": "Llega a las 8:00 a.m., cuando abre. Requiere registro previo." },
+        { "n": 19, "nota": "Dentro del parque. Lleva agua, protector solar biodegradable y calzado cómodo." },
+        { "n": 6, "nota": "Otro sector del parque, con sanitarios y rampas. Alternativa si prefieres entrar por aquí." }
+      ]},
+      { "momento": "Mediodía", "paradas": [
+        { "n": 4, "nota": "Cierra a las 4:00 p.m. y pide registro previo." }
+      ]},
+      { "momento": "Tarde, a pie por el pueblo", "paradas": [
+        { "n": 15, "nota": "Sitio al aire libre, mejor de día." },
+        { "n": 16, "nota": "Está junto al Baptism Hole." },
+        { "n": 17, "nota": "El monumento está en construcción y puede cambiar." },
+        { "n": 14, "nota": "Espacio público para descansar." },
+        { "n": 12, "nota": "No tiene horario fijo: consulta antes. Mejor de lunes a viernes." },
+        { "n": 18, "nota": "Es una casa familiar: respeta su privacidad y coordina la visita." }
+      ]}
+    ]
+  },
+  {
+    "dia": 2,
+    "titulo": "Puerto Viejo y Cocles: playa, memoria y calipso",
+    "resumen": "Un día corto de distancias, con la visita cultural al final de la tarde.",
+    "tramos": [
+      { "momento": "Mañana", "paradas": [
+        { "n": 10, "nota": "Solo se llega a pie. Considera el clima y la marea." },
+        { "n": 2, "nota": "Hay oleaje fuerte. Si haces snorkel, sigue las medidas de seguridad." }
+      ]},
+      { "momento": "Mediodía", "paradas": [
+        { "n": 13, "nota": "Acceso libre a cualquier hora." }
+      ]},
+      { "momento": "Tarde", "paradas": [
+        { "n": 3, "nota": "Abre de lunes a viernes, de 3:00 a 9:00 p.m. Si viajas en fin de semana, no la incluyas." }
+      ]}
+    ]
+  },
+  {
+    "dia": 3,
+    "titulo": "Punta Uva, Manzanillo y Gandoca: la costa del sur",
+    "resumen": "Es el día más largo en carretera: sal temprano desde Puerto Viejo (Manzanillo está a 13 km y la laguna a 16–20 km).",
+    "tramos": [
+      { "momento": "Temprano", "paradas": [
+        { "n": 8, "nota": "Solo con guías locales autorizados: contáctalos antes. Los recorridos en bote van mejor entre 8:00 a.m. y 4:00 p.m." }
+      ]},
+      { "momento": "Mediodía, en Manzanillo", "paradas": [
+        { "n": 7, "nota": "Acceso libre. No tiene condiciones de accesibilidad." },
+        { "n": 9, "nota": "Consulta horarios de servicios y actividades con la comunidad." },
+        { "n": 1, "nota": "Se recomienda ir antes de las 4:00 p.m. Se pide una contribución voluntaria." }
+      ]},
+      { "momento": "Tarde, de regreso", "paradas": [
+        { "n": 11, "nota": "Visítala de día: de noche no se recomienda." }
+      ]}
+    ]
+  }
+]

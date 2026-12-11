@@ -897,3 +897,36 @@ h3 { font-size: 1.3rem; }
   font-size: 1rem;
   font-weight: 700;
 }
+
+/* Rutas sugeridas (planifica) */
+#dias { margin-bottom: 28px; }
+.jornadas { display: grid; gap: 24px; }
+.jornada {
+  padding: 26px;
+  border-radius: var(--radio);
+  background: var(--blanco);
+  box-shadow: var(--sombra);
+}
+.jornada[hidden] { display: none; }
+.jornada header { margin-bottom: 18px; }
+.jornada__num {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: var(--coral);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.jornada h3 { color: var(--mar-oscuro); }
+.jornada header p { margin-top: 6px; color: var(--tinta-suave); }
+.tramo-dia { padding-top: 16px; border-top: 1px solid var(--linea); margin-top: 16px; }
+.tramo-dia h4 { margin-bottom: 10px; color: var(--mar-oscuro); font-size: 1rem; }
+.tramo-dia ul { display: grid; gap: 12px; }
+.tramo-dia li { display: grid; grid-template-columns: minmax(200px, 280px) 1fr; gap: 6px 20px; align-items: start; }
+.tramo-dia li a { display: flex; align-items: center; gap: 10px; }
+.tramo-dia li > span { color: var(--tinta-suave); font-size: 1rem; }
+.jornadas__aviso { margin-top: 20px; color: var(--tinta-suave); font-size: 0.95rem; }
+@media (max-width: 860px) {
+  .tramo-dia li { grid-template-columns: 1fr; }
+}

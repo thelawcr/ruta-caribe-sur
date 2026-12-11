@@ -6,9 +6,9 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Planifica tu visita · Ruta Caribe Sur</title>
-  <meta name="description" content="Cómo llegar al Caribe Sur, recomendaciones y comparación de horarios, ingreso y accesibilidad de los 19 destinos.">
+  <meta name="description" content="Cómo llegar al Caribe Sur, rutas de 1 a 3 días, recomendaciones y comparación de horarios, ingreso y accesibilidad de los 19 destinos.">
   <meta property="og:title" content="Planifica tu visita · Ruta Caribe Sur">
-  <meta property="og:description" content="Cómo llegar al Caribe Sur, recomendaciones y comparación de horarios, ingreso y accesibilidad de los 19 destinos.">
+  <meta property="og:description" content="Cómo llegar al Caribe Sur, rutas de 1 a 3 días, recomendaciones y comparación de horarios, ingreso y accesibilidad de los 19 destinos.">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://ruta-caribe-sur.vercel.app/planifica">
   <meta property="og:url" content="https://ruta-caribe-sur.vercel.app/planifica">
@@ -73,7 +73,70 @@
   </div>
 </section>
 
-<section class="seccion">
+<section class="seccion" id="ruta">
+  <div class="wrap">
+    <div class="seccion__cabeza">
+      <h2>Rutas sugeridas</h2>
+      <p>Cada día agrupa los destinos por zona para que pases más tiempo en el lugar y menos en el camino. Elige cuántos días tienes.</p>
+    </div>
+    <div class="filtros__grupo" role="group" aria-label="Días disponibles" id="dias">
+      <button class="chip" type="button" data-dias="1" aria-pressed="false">1 día</button>
+      <button class="chip" type="button" data-dias="2" aria-pressed="false">2 días</button>
+      <button class="chip" type="button" data-dias="3" aria-pressed="true">3 días</button>
+    </div>
+    <div class="jornadas">
+      <article class="jornada" data-dia="1">
+        <header><span class="jornada__num">Día 1</span><h3>Cahuita: arrecife, bosque y pueblo</h3><p>Naturaleza por la mañana y un paseo a pie por el pueblo por la tarde.</p></header>
+        <div class="tramo-dia"><h4>Mañana</h4><ul>
+          <li><a href="destinos/parque-nacional-cahuita"><span class="pin pin--naturaleza">5</span><b>Parque Nacional Cahuita</b></a><span>Llega a las 8:00 a.m., cuando abre. Requiere registro previo.</span></li>
+          <li><a href="destinos/playa-blanca"><span class="pin pin--naturaleza">19</span><b>Playa Blanca</b></a><span>Dentro del parque. Lleva agua, protector solar biodegradable y calzado cómodo.</span></li>
+          <li><a href="destinos/puerto-vargas"><span class="pin pin--naturaleza">6</span><b>Puerto Vargas</b></a><span>Otro sector del parque, con sanitarios y rampas. Alternativa si prefieres entrar por aquí.</span></li>
+        </ul></div>
+        <div class="tramo-dia"><h4>Mediodía</h4><ul>
+          <li><a href="destinos/muelle-de-cahuita"><span class="pin pin--cultura">4</span><b>Muelle de Cahuita</b></a><span>Cierra a las 4:00 p.m. y pide registro previo.</span></li>
+        </ul></div>
+        <div class="tramo-dia"><h4>Tarde, a pie por el pueblo</h4><ul>
+          <li><a href="destinos/baptism-hole"><span class="pin pin--historia">15</span><b>Baptism Hole</b></a><span>Sitio al aire libre, mejor de día.</span></li>
+          <li><a href="destinos/antiguo-muelle-de-cahuita"><span class="pin pin--historia">16</span><b>Antiguo muelle de Cahuita</b></a><span>Está junto al Baptism Hole.</span></li>
+          <li><a href="destinos/puerta-del-retorno"><span class="pin pin--historia">17</span><b>La Puerta del Retorno</b></a><span>El monumento está en construcción y puede cambiar.</span></li>
+          <li><a href="destinos/parque-alfredo-gonzalez-flores"><span class="pin pin--cultura">14</span><b>Parque Alfredo González Flores</b></a><span>Espacio público para descansar.</span></li>
+          <li><a href="destinos/casa-cultura-walter-ferguson"><span class="pin pin--cultura">12</span><b>Casa Walter Ferguson</b></a><span>No tiene horario fijo: consulta antes. Mejor de lunes a viernes.</span></li>
+          <li><a href="destinos/casa-de-don-walter-ferguson"><span class="pin pin--cultura">18</span><b>Casa de don Walter Ferguson</b></a><span>Es una casa familiar: respeta su privacidad y coordina la visita.</span></li>
+        </ul></div>
+      </article>
+      <article class="jornada" data-dia="2">
+        <header><span class="jornada__num">Día 2</span><h3>Puerto Viejo y Cocles: playa, memoria y calipso</h3><p>Un día corto de distancias, con la visita cultural al final de la tarde.</p></header>
+        <div class="tramo-dia"><h4>Mañana</h4><ul>
+          <li><a href="destinos/sendero-de-cocles"><span class="pin pin--historia">10</span><b>Sendero de Cocles</b></a><span>Solo se llega a pie. Considera el clima y la marea.</span></li>
+          <li><a href="destinos/isla-pirripli"><span class="pin pin--naturaleza">2</span><b>Isla Pirriplí</b></a><span>Hay oleaje fuerte. Si haces snorkel, sigue las medidas de seguridad.</span></li>
+        </ul></div>
+        <div class="tramo-dia"><h4>Mediodía</h4><ul>
+          <li><a href="destinos/lanchon-de-puerto-viejo"><span class="pin pin--historia">13</span><b>Lanchón de Puerto Viejo</b></a><span>Acceso libre a cualquier hora.</span></li>
+        </ul></div>
+        <div class="tramo-dia"><h4>Tarde</h4><ul>
+          <li><a href="destinos/casa-cultura-marcus-garvey"><span class="pin pin--cultura">3</span><b>Casa Marcus Garvey</b></a><span>Abre de lunes a viernes, de 3:00 a 9:00 p.m. Si viajas en fin de semana, no la incluyas.</span></li>
+        </ul></div>
+      </article>
+      <article class="jornada" data-dia="3">
+        <header><span class="jornada__num">Día 3</span><h3>Punta Uva, Manzanillo y Gandoca: la costa del sur</h3><p>Es el día más largo en carretera: sal temprano desde Puerto Viejo (Manzanillo está a 13 km y la laguna a 16–20 km).</p></header>
+        <div class="tramo-dia"><h4>Temprano</h4><ul>
+          <li><a href="destinos/laguna-de-gandoca"><span class="pin pin--naturaleza">8</span><b>Laguna de Gandoca</b></a><span>Solo con guías locales autorizados: contáctalos antes. Los recorridos en bote van mejor entre 8:00 a.m. y 4:00 p.m.</span></li>
+        </ul></div>
+        <div class="tramo-dia"><h4>Mediodía, en Manzanillo</h4><ul>
+          <li><a href="destinos/barco-hundido-manzanillo"><span class="pin pin--historia">7</span><b>Barco Hundido</b></a><span>Acceso libre. No tiene condiciones de accesibilidad.</span></li>
+          <li><a href="destinos/iglesia-bautista-manzanillo"><span class="pin pin--cultura">9</span><b>Iglesia Bautista</b></a><span>Consulta horarios de servicios y actividades con la comunidad.</span></li>
+          <li><a href="destinos/mirador-gandoca-manzanillo"><span class="pin pin--naturaleza">1</span><b>Mirador de Gandoca-Manzanillo</b></a><span>Se recomienda ir antes de las 4:00 p.m. Se pide una contribución voluntaria.</span></li>
+        </ul></div>
+        <div class="tramo-dia"><h4>Tarde, de regreso</h4><ul>
+          <li><a href="destinos/cueva-de-punta-uva"><span class="pin pin--naturaleza">11</span><b>Cueva de Punta Uva</b></a><span>Visítala de día: de noche no se recomienda.</span></li>
+        </ul></div>
+      </article>
+    </div>
+    <p class="jornadas__aviso">Confirma horarios antes de salir: pueden cambiar. El orden es una propuesta, no una obligación.</p>
+  </div>
+</section>
+
+<section class="seccion seccion--arena">
   <div class="wrap">
     <div class="seccion__cabeza">
       <h2>Compara los destinos</h2>
@@ -108,7 +171,7 @@
   </div>
 </section>
 
-<section class="seccion seccion--arena">
+<section class="seccion">
   <div class="wrap">
     <div class="seccion__cabeza">
       <h2>¿Tienes alguna pregunta?</h2>
@@ -156,6 +219,7 @@
     <div class="wrap">© 2026 Ruta Caribe Sur · Universidad de Costa Rica · Desarrollado por Jorge Zamora Lopez</div>
   </div>
 </footer>
+<script src="assets/js/ruta.js"></script>
 <script src="assets/js/sitio.js"></script>
 </body>
 </html>
